@@ -9,42 +9,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="輸入 7 位數字研習代碼，一鍵產生全國教師在職進修資訊網研習連結。">
   <title>研習連結產生器</title>
+  <meta name="theme-color" content="#213c96">
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; color: #18342e; background: #f4f7f4; }
+    :root { color-scheme: light; font-family: "Microsoft JhengHei",sans-serif; color: #142d61; background: #f5f9ff; --blue: linear-gradient(120deg,#1677d5,#213c96); --gold: #ffdb62; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: radial-gradient(ellipse at top right, #e0eee7, transparent 60%), #f4f7f4; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 36px 20px; background: linear-gradient(155deg,#dfedff,#f5f9ff 64%,#eaf1ff); }
     main { width: 100%; max-width: 560px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; margin-bottom: 28px; }
-    .mark { background: #17634d; color: white; border-radius: 12px; padding: 9px 12px; font-size: 20px; }
-    .card { padding: 40px; background: white; border: 1px solid #dbe7df; border-radius: 24px; box-shadow: 0 18px 60px #18342e09; }
-    .eyebrow { color: #17634d; font-size: 12px; letter-spacing: .14em; font-weight: 700; }
-    h1 { font-size: clamp(26px, 5vw, 34px); margin: 12px 0; letter-spacing: -.04em; }
-    .intro { color: #64756c; line-height: 1.8; margin: 0 0 30px; }
-    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-    input { width: 100%; min-height: 64px; border: 1px solid #bfcec4; border-radius: 12px; padding: 12px 18px; font: inherit; font-size: 26px; letter-spacing: .12em; color: #18342e; background: #fbfcfa; }
-    input::placeholder { color: #a0afa6; }
-    input:focus { outline: 3px solid #b5dcc8; outline-offset: 2px; border-color: #17634d; }
-    .hint { color: #758279; font-size: 13px; margin: 10px 0 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; margin: 0 0 24px; }
+    .card { padding: 30px 23px; background: white; border: 1px solid #fff; border-radius: 24px; box-shadow: 0 16px 48px #1e4a9514; }
+    .eyebrow { color: #225cc0; letter-spacing: .18em; display: flex; align-items: center; gap: 9px; font: bold 11px Arial; }
+    h1 { font-size: clamp(24px, 7.7vw, 29px); margin: 10px 0; letter-spacing: .01em; }
+    .intro { color: #526686; line-height: 1.8; margin: 0 0 28px; font-size: 15px; }
+    label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    input { width: 100%; min-height: 64px; border: 1px solid #bbceec; border-radius: 12px; padding: 12px 18px; font: inherit; font-size: 23px; letter-spacing: .09em; color: inherit; background: #f6f9ff; }
+    input::placeholder { color: #788aa8; }
+    input:focus { outline: 3px solid #8bbcff; outline-offset: 2px; border-color: #3476ce; }
+    .hint { color: #526686; font-size: 13px; margin: 10px 0 22px; }
     button, .open { font: inherit; font-weight: 700; border-radius: 12px; padding: 15px 20px; cursor: pointer; text-decoration: none; text-align: center; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #78b798; outline-offset: 3px; }
-    .generate { width: 100%; background: #17634d; color: white; border: 1px solid #17634d; }
-    .generate:hover, .open:hover { background: #104c3b; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #8bbcff; outline-offset: 3px; }
+    .generate { width: 100%; color: white; }
+    .generate:hover, .open:hover { background: #204599; }
     .error { color: #a43329; font-size: 14px; margin: 14px 0 0; }
     [hidden] { display: none !important; }
-    .result { margin-top: 26px; border-top: 1px solid #e4ebe5; padding-top: 24px; }
+    .result { margin-top: 26px; border-top: 1px solid #e4ebe5; padding-top: 24px; border-color: #bdcfea; }
     .result-title { font-size: 14px; font-weight: 700; margin: 0 0 12px; }
-    .url { display: block; color: #315f50; background: #f1f6f2; padding: 14px; border-radius: 10px; overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; }
+    .url { display: block; color: #164a9c; background: #edf4ff; padding: 14px; border-radius: 10px; overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; }
     .actions { display: flex; gap: 10px; margin-top: 14px; }
-    .open { flex: 1; background: #17634d; color: white; }
-    .copy { background: white; border: 1px solid #cbd8cf; color: #315f50; }
-    .status { min-height: 20px; color: #64756c; font-size: 13px; margin: 12px 0 0; }
-    footer { margin-top: 24px; text-align: center; color: #758279; font-size: 12px; line-height: 1.8; }
-    @media (max-width: 420px) { .card { padding: 28px 22px; } .actions { flex-direction: column; } }
+    .open { flex: 1; color: white; }
+    .copy { background: #edf4ff; border: 1px solid #bfd3ef; color: #164a9c; }
+    .status { min-height: 20px; color: #526686; font-size: 13px; margin: 12px 0 0; }
+    footer { margin-top: 24px; text-align: center; color: #526686; font-size: 12px; line-height: 1.8; }
+    .brand img { width: 44px; height: 44px; filter: drop-shadow(0 5px 7px #183c9426); }
+    .eyebrow:before { content: ""; height: 5px; width: 25px; background: var(--gold); border-radius: 6px; }
+    input:focus, button:focus-visible, a:focus-visible { outline-color: #8bbcff; border-color: #3476ce; }
+    .generate, .open { background: var(--blue); border: 0; box-shadow: 0 7px 15px #1b50b526; line-height: 24px; }
+    .generate span { color: var(--gold); font: bold 22px/20px Arial; vertical-align: -1px; margin-left: 5px; }
+    @media (max-width: 420px) { .actions { flex-direction: column; } }
   </style>
 </head>
 <body>
   <main>
-    <div class="brand"><span class="mark" aria-hidden="true">↗</span>教師研習小工具</div>
+    <div class="brand"><img src="./home-icon.svg" width="44" height="44" alt="">教師研習小工具</div>
     <section class="card" aria-labelledby="title">
       <div class="eyebrow">COURSE LINK</div>
       <h1 id="title">研習連結產生器</h1>

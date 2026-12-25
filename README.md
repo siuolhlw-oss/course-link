@@ -14,4 +14,6 @@ https://www5.inservice.edu.tw/NAPP/CourseView.aspx?cid=5758673
 
 也可以直接開啟 `index.html` 使用。瀏覽器若限制剪貼簿存取，工具會選取網址供手動複製。
 
-本工具僅組合網址，不查詢研習是否存在；研習內容以官方頁面為準。
+QR Code 在瀏覽器內以 qrcode-generator 2.0.4（MIT，授權見 qrcode.js）產生，可下載含網站圖示的 PNG。
+
+本工具僅組合網址與 QR Code，不查詢研習是否存在；研習內容以官方頁面為準。

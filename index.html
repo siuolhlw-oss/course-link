@@ -38,6 +38,11 @@
     .open { flex: 1; color: white; }
     .copy { background: #edf4ff; border: 1px solid #bfd3ef; color: #164a9c; }
     .status { min-height: 20px; color: #526686; font-size: 13px; margin: 12px 0 0; }
+    .status:empty { display: none; }
+    .qr { margin: 22px 0 0; padding: 18px 10px 8px; background: #f3f8ff; border-radius: 16px; text-align: center; }
+    .qr figcaption { font-size: 15px; font-weight: 700; }
+    .qr img { display: block; width: min(100%, 245px); margin: 14px auto 0; border-radius: 10px; image-rendering: pixelated; }
+    .qr a { display: inline-block; padding: 13px 8px; font-size: 15px; font-weight: 700; color: #164a9c; text-underline-offset: 4px; }
     footer { margin-top: 24px; text-align: center; color: #526686; font-size: 12px; line-height: 1.8; }
     .brand img { width: 44px; height: 44px; filter: drop-shadow(0 5px 7px #183c9426); }
     .eyebrow:before { content: ""; height: 5px; width: 25px; background: var(--gold); border-radius: 6px; }
@@ -53,12 +58,12 @@
     <section class="card" aria-labelledby="title">
       <div class="eyebrow">COURSE LINK</div>
       <h1 id="title">研習連結產生器</h1>
-      <p class="intro">有研習代碼，就有直達連結。<br>輸入代碼，快速開啟或分享研習頁面。</p>
+      <p class="intro">輸入研習代碼，一次產生直達連結和 QR Code。</p>
       <form id="form" novalidate>
         <label for="code">研習代碼</label>
         <input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="例如 5758673" aria-describedby="hint error" required>
         <p class="hint" id="hint">請輸入完整的 7 位數字代碼。</p>
-        <button class="generate" type="submit">產生研習連結 <span aria-hidden="true">→</span></button>
+        <button class="generate" type="submit">產生連結與 QR Code <span aria-hidden="true">→</span></button>
         <p class="error" id="error" role="alert" hidden></p>
       </form>
       <section class="result" id="result" aria-label="產生的研習連結" hidden>
@@ -69,10 +74,16 @@
           <button class="copy" id="copy" type="button">複製網址</button>
         </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
+        <figure class="qr" id="qr" hidden>
+          <figcaption>掃碼開啟研習頁面</figcaption>
+          <img id="qr-image" alt="研習頁面 QR Code">
+          <a id="download" download>下載 QR Code（PNG）</a>
+        </figure>
       </section>
     </section>
-    <footer>連結前往全國教師在職進修資訊網<br>本工具僅產生網址，研習內容以官方頁面為準。</footer>
+    <footer>連結前往全國教師在職進修資訊網<br>研習內容以官方頁面為準。</footer>
   </main>
-  <script src="app.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="app.js?v=qr1"></script>
 </body>
 </html>
